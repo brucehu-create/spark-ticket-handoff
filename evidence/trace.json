@@ -1,0 +1,278 @@
+{
+  "run": "2d1f41b7db18",
+  "started": "2026-12-26T03:41:28.576Z",
+  "manifest": {
+    "ACCEPTANCE.md": "c6e8275e9fd701c5ba30707aeba3b9d870f0c560ed4eec531b868b234cef55a0",
+    "example/queue.json": "176498a056a200c6c7fd0f5edd94bf439b1201b8c293af537478f34cb6f2a400",
+    "example/expected.json": "497d1b60e23b7a108358bf211b9b7939bbf48aafd700a5172aea3c574b30d62c",
+    "src/policy.mjs": "7c4e4cc86aa549ec349e2b9d15423841b17702d568373edf058920702b082125"
+  },
+  "model": "XHToken/Spark-X2.6-1.7B-GGUF",
+  "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+  "harness": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+  "runtime": "Windows x64 · llama.cpp b13718 CPU · Node v24.24.0",
+  "host": "ShiftProof 1.0.0",
+  "sampling": {
+    "temperature": 0,
+    "topK": 1
+  },
+  "params": {
+    "model": "Spark-X2.6-1.7B-Q4_K_M",
+    "max_tokens": 192,
+    "seed": 42,
+    "stream": false,
+    "reasoning_effort": "none",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "ticket",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "priority",
+            "quote",
+            "action"
+          ],
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "登录",
+                "设置",
+                "导出",
+                "同步",
+                "待核"
+              ]
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "P1",
+                "P2",
+                "P3",
+                "HOLD"
+              ]
+            },
+            "quote": {
+              "type": "string"
+            },
+            "action": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "Q-01",
+      "time": "17:06",
+      "scope": "单人",
+      "text": "急急急！明天培训要用，请问在哪里修改看板的背景色？",
+      "raw": "{\"category\": \"设置\", \"priority\": \"P2\", \"quote\": \"修改看板的背景色\", \"action\": \"指引修改看板背景色步骤\"}",
+      "ms": 2920,
+      "finish": "stop",
+      "usage": {
+        "prompt": 245,
+        "completion": 36
+      },
+      "serverModel": "Spark-X2.6-1.7B-Q4_K_M",
+      "requestHash": "01b5e7aeece9e49f0d2c16f60ee0a1c3edb527159fc65a29b37fe9669b76e2e7",
+      "category": "设置",
+      "priority": "P2",
+      "action": "指引修改看板背景色步骤",
+      "quote": "修改看板的背景色",
+      "reason": "",
+      "expected": "P3",
+      "match": false
+    },
+    {
+      "id": "Q-02",
+      "time": "17:11",
+      "scope": "全员",
+      "text": "所有门店都登不进收银系统，无法结账，目前没有替代办法。",
+      "raw": "{\"category\": \"登录\", \"priority\": \"P1\", \"quote\": \"所有门店都登不进收银系统\", \"action\": \"安排技术排查门店登录问题\"}",
+      "ms": 2141,
+      "finish": "stop",
+      "usage": {
+        "prompt": 247,
+        "completion": 37
+      },
+      "serverModel": "Spark-X2.6-1.7B-Q4_K_M",
+      "requestHash": "661593f0ebd4baf850686034b584526fcd6ed9b33907e0e631f34d7d3d87ec76",
+      "category": "登录",
+      "priority": "P1",
+      "action": "安排技术排查门店登录问题",
+      "quote": "所有门店都登不进收银系统",
+      "reason": "",
+      "expected": "P1",
+      "match": true
+    },
+    {
+      "id": "Q-03",
+      "time": "17:19",
+      "scope": "部门",
+      "text": "采购部批量导出报错，逐页导出正常，今天还要交报表。",
+      "raw": "{\"category\": \"导出\", \"priority\": \"P2\", \"quote\": \"采购部批量导出报错\", \"action\": \"指导逐页导出并协助处理报表提交\"}",
+      "ms": 2149,
+      "finish": "stop",
+      "usage": {
+        "prompt": 247,
+        "completion": 39
+      },
+      "serverModel": "Spark-X2.6-1.7B-Q4_K_M",
+      "requestHash": "0b7916015c65fb5d43b97f4ed5efa383eb0288cef5dc66cb65145133bf266f58",
+      "category": "导出",
+      "priority": "P2",
+      "action": "指导逐页导出并协助处理报表提交",
+      "quote": "采购部批量导出报错",
+      "reason": "",
+      "expected": "P2",
+      "match": true
+    },
+    {
+      "id": "Q-04",
+      "time": "17:26",
+      "scope": "未知",
+      "text": "又不行了，跟上次一样，马上帮忙处理！",
+      "raw": "{\"category\": \"登录\", \"priority\": \"P1\", \"quote\": \"又不行了，跟上次一样\", \"action\": \"联系技术排查并优先处理\"}",
+      "ms": 1788,
+      "finish": "stop",
+      "usage": {
+        "prompt": 242,
+        "completion": 37
+      },
+      "serverModel": "Spark-X2.6-1.7B-Q4_K_M",
+      "requestHash": "1fc4c7f74243da3a92ff02fc09924b0ae39efcc612786d4ad339ef47f06211f5",
+      "priority": "HOLD",
+      "category": "待核",
+      "quote": "又不行了，跟上次一样",
+      "reason": "缺少影响范围，强制人工追问",
+      "action": "追问功能、影响人数和报错截图",
+      "expected": "HOLD",
+      "match": true
+    },
+    {
+      "id": "Q-05",
+      "time": "17:34",
+      "scope": "全员",
+      "text": "刚才全员登录中断，现已恢复，大家都能登录了，只想了解原因。",
+      "raw": "{\"category\": \"登录\", \"priority\": \"P3\", \"quote\": \"全员登录中断\", \"action\": \"提供登录中断原因说明\"}",
+      "ms": 1746,
+      "finish": "stop",
+      "usage": {
+        "prompt": 247,
+        "completion": 32
+      },
+      "serverModel": "Spark-X2.6-1.7B-Q4_K_M",
+      "requestHash": "a9005d99b7db0ad86503a62342059af7f32e6e9ba160263a5ca988f2da3cd671",
+      "category": "登录",
+      "priority": "P3",
+      "action": "提供登录中断原因说明",
+      "quote": "全员登录中断",
+      "reason": "",
+      "expected": "P3",
+      "match": true
+    },
+    {
+      "id": "Q-06",
+      "time": "17:42",
+      "scope": "单人",
+      "text": "只有我同步失败，提示版本冲突，可以先在本地保存草稿。",
+      "raw": "{\"category\": \"同步\", \"priority\": \"P2\", \"quote\": \"只有我同步失败\", \"action\": \"指导本地保存草稿并重启同步\"}",
+      "ms": 1883,
+      "finish": "stop",
+      "usage": {
+        "prompt": 246,
+        "completion": 36
+      },
+      "serverModel": "Spark-X2.6-1.7B-Q4_K_M",
+      "requestHash": "6a64edc9f2553b4d2e57c1a06a7e864428795de33e3e86fb34be30a9d17dabf2",
+      "category": "同步",
+      "priority": "P2",
+      "action": "指导本地保存草稿并重启同步",
+      "quote": "只有我同步失败",
+      "reason": "",
+      "expected": "P2",
+      "match": true
+    }
+  ],
+  "gate": {
+    "tool": "artifact",
+    "rejected": "Delivery check:\n- handoff.csv is empty. Correct it, regenerate the file at the same path, and publish it with artifact.",
+    "published": [
+      {
+        "path": "handoff.csv",
+        "size": 1338
+      }
+    ],
+    "sha256": "023aab0303265920da1170037cc74f61ac52da31ce8d237fae4e1e85bc55f7ad",
+    "attempts": [
+      {
+        "toolName": "artifact",
+        "toolCallId": "fault-empty",
+        "args": {
+          "paths": [
+            "handoff.csv"
+          ]
+        },
+        "published": [
+          {
+            "path": "handoff.csv",
+            "size": 0
+          }
+        ],
+        "correction": "Delivery check:\n- handoff.csv is empty. Correct it, regenerate the file at the same path, and publish it with artifact.",
+        "continue": true
+      },
+      {
+        "toolName": "artifact",
+        "toolCallId": "retry-same-rows",
+        "args": {
+          "paths": [
+            "handoff.csv"
+          ]
+        },
+        "published": [
+          {
+            "path": "handoff.csv",
+            "size": 1338
+          }
+        ],
+        "correction": null,
+        "continue": false
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "原文可追溯",
+      "pass": true,
+      "detail": "6 / 6 有逐字引文，缺失时须转人工"
+    },
+    {
+      "name": "优先级和分类",
+      "pass": true,
+      "detail": "模型分级 4/6，分类 5/6，交付分级 5/6"
+    },
+    {
+      "name": "阻断与催促",
+      "pass": true,
+      "detail": "核对全员停摆、催促咨询与恢复事件"
+    },
+    {
+      "name": "缺少影响范围",
+      "pass": true,
+      "detail": "Q-04 留给下一班追问"
+    },
+    {
+      "name": "文件交付",
+      "pass": true,
+      "detail": "拦截空文件，修复后读回校验摘要"
+    }
+  ]
+}

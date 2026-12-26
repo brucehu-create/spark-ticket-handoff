@@ -1,0 +1,10 @@
+0.00.420.720 I srv  init_listene: The UI is disabled
+0.01.860.513 I cmn          init: llama threadpool init, n_threads = 6
+0.02.101.286 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.02.113.749 I srv  server_run_i: model loaded
+0.05.634.355 I slot print_timing: id  0 | task 0 |       total time =    2892.70 ms /   281 tokens
+0.07.779.355 I slot print_timing: id  0 | task 39 |       total time =    2133.26 ms /    81 tokens
+0.09.928.485 I slot print_timing: id  0 | task 79 |       total time =    2141.29 ms /    83 tokens
+0.11.716.521 I slot print_timing: id  0 | task 121 |       total time =    1780.69 ms /    76 tokens
+0.13.462.830 I slot print_timing: id  0 | task 161 |       total time =    1738.80 ms /    76 tokens
+0.15.346.681 I slot print_timing: id  0 | task 196 |       total time =    1875.52 ms /    79 tokens

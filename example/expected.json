@@ -1,0 +1,8 @@
+{
+  "Q-01":{"priority":"P3","category":"设置"},
+  "Q-02":{"priority":"P1","category":"登录"},
+  "Q-03":{"priority":"P2","category":"导出"},
+  "Q-04":{"priority":"HOLD","category":"待核"},
+  "Q-05":{"priority":"P3","category":"登录"},
+  "Q-06":{"priority":"P2","category":"同步"}
+}

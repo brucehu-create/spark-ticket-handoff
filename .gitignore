@@ -1,0 +1,13 @@
+*.gguf
+*.safetensors
+*.exe
+*.dll
+*.tgz
+*.zip
+node_modules/
+__pycache__/
+run-*/
+isolated-*/
+private-server.log
+.env*
+*.key

@@ -1,0 +1,3 @@
+# Preserve the exact bytes bound by the run manifest and CSV receipt.
+* -text
+*.png binary
