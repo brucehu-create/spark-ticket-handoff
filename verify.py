@@ -3,7 +3,7 @@ import argparse
 import codecs
 import csv
 import hashlib
-import html
+from html.parser import HTMLParser
 import io
 import json
 import math
@@ -94,6 +94,72 @@ def check_row(ticket, original, row, reference, delivered):
     return prediction
 
 
+class Viewer(HTMLParser):
+    """Check the static shell and embedded JSON without executing any JavaScript."""
+
+    def __init__(self):
+        super().__init__()
+        self.snapshots = []
+        self.run_labels = []
+        self.app_count = 0
+        self.links = []
+        self.csp = False
+        self.capture = None
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        element = attributes.get('id')
+        if tag == 'meta' and attributes.get('http-equiv', '').lower() == 'content-security-policy':
+            directives = [part.split() for part in attributes.get('content', '').split(';')]
+            self.csp |= ['default-src', "'none'"] in directives
+            for rule in directives:
+                if rule and (rule[0].endswith('-src') or rule[0] in ('base-uri', 'form-action')):
+                    require(all(value in ("'none'", "'unsafe-inline'", 'data:', 'blob:')
+                                or re.fullmatch(r"'sha(?:256|384|512)-[A-Za-z0-9+/=]+'", value)
+                                for value in rule[1:]), 'Viewer policy allows remote resources')
+        if tag == 'a' and 'href' in attributes:
+            self.links.append(attributes['href'])
+        for name, value in attrs:
+            if name in ('href', 'src', 'srcset', 'action', 'formaction', 'poster', 'xlink:href'):
+                require(value and (value.startswith('#') or
+                        (tag == 'img' and name == 'src' and value.startswith('data:image/'))),
+                        'Viewer has a non-local link or resource')
+        if element == 'app':
+            self.app_count += 1
+        if element == 'snapshot':
+            require(tag == 'script' and attributes.get('type') == 'application/json',
+                    'Invalid viewer snapshot element')
+            self.snapshots.append('')
+            self.capture = (tag, self.snapshots)
+        if element == 'run':
+            self.run_labels.append('')
+            self.capture = (tag, self.run_labels)
+
+    def handle_data(self, data):
+        if self.capture:
+            self.capture[1][-1] += data
+
+    def handle_endtag(self, tag):
+        if self.capture and self.capture[0] == tag:
+            self.capture = None
+
+
+def check_viewer(path, trace):
+    viewer = Viewer()
+    viewer.feed(path.read_text(encoding='utf-8'))
+    viewer.close()
+    require(viewer.csp and viewer.app_count == 1, 'Missing restrictive viewer CSP or app root')
+    for link in ('#input', '#spark', '#gate', '#board', '#check'):
+        require(link in viewer.links, f'Missing viewer navigation link {link}')
+    require(len(viewer.run_labels) == 1 and viewer.run_labels[0].strip() == trace['run'],
+            'Viewer batch mismatch')
+    require(len(viewer.snapshots) == 1, 'Expected exactly one embedded viewer snapshot')
+    snapshot = json.loads(viewer.snapshots[0])
+    # Python considers True == 1. Comparing canonical JSON keeps those types distinct.
+    require(json.dumps(snapshot, sort_keys=True) == json.dumps(trace, sort_keys=True),
+            'Embedded viewer snapshot differs from trace')
+
+
 def verify(folder):
     queue = indexed(read_json(EXAMPLE / 'queue.json'), 'Input')
     expected = read_json(EXAMPLE / 'expected.json')
@@ -115,17 +181,12 @@ def verify(folder):
                 for item in (empty, repaired)), 'Unexpected tool arguments')
     rows = indexed(trace['rows'], 'Trace')
     delivered = check_csv((folder / 'handoff.csv').read_bytes(), trace['gate'])
-    page = html.unescape((folder / 'handoff.html').read_bytes().decode('utf-8'))
-    require(trace['run'] in page and trace['gate']['sha256'] in page, 'Viewer batch or hash mismatch')
-    boxes = re.findall(r'<input\b[^>]*\btype="checkbox"[^>]*>', page, re.I)
-    require(len(boxes) == 6 and not any(re.search(r'\schecked\b', box, re.I) for box in boxes),
-            'Expected six unchecked review boxes')
+    check_viewer(folder / 'handoff.html', trace)
 
     raw_priority = raw_category = final_priority = 0
     for ticket, original in queue.items():
         row, reference = rows[ticket], expected[ticket]
         prediction = check_row(ticket, original, row, reference, delivered[ticket])
-        require(original['text'] in page and row['raw'] in page, f'{ticket} incomplete viewer')
         raw_priority += prediction.get('priority') == reference['priority']
         raw_category += prediction.get('category') == reference['category']
         final_priority += delivered[ticket]['priority'] == reference['priority']

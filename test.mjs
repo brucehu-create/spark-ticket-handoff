@@ -32,5 +32,5 @@ assert.equal(review({...incident,scope:'未知'},output).priority,'HOLD')
 assert.throws(()=>toCSV([{...actual[0],text:'  =1+1'}]),/Unsafe/)
 const fragment = '<script>UNTRUSTED</script>'
 const page = renderViewer({...trace,rows:[{...trace.rows[0],text:fragment,raw:fragment}]})
-assert(!page.includes(fragment) && page.includes('&lt;script&gt;UNTRUSTED&lt;/script&gt;'))
+assert(!page.includes(fragment) && page.includes('\\u003cscript\\u003eUNTRUSTED\\u003c/script\\u003e'))
 console.log('PASS | six HOLD controls | spreadsheet formula rejection | HTML escaping')

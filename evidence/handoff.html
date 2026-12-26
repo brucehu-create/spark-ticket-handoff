@@ -1,285 +1,784 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-QJO9MAdRPkO6dxWRw0KKB9T9081wUU+8lKPMXrJdvY8='; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>接班线 · ShiftProof · 2d1f41b7db18</title>
-<style>
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-:root{--ink:#162f32;--teal:#075d58;--muted:#556e70;--line:#d8e4e3}
-body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 "Microsoft YaHei",Arial,sans-serif}
-.wrap{width:92%;max-width:1320px;margin:auto}
-.bar,.brand,.stamp,nav,nav a,.head,.count,.tools,.filters,.meter,.primary,.file,.digest,footer{display:flex;align-items:center}
-.bar,.head,.tools,.file,footer{justify-content:space-between}
-.bar{height:73px}
-.brand{gap:10px;font-size:21px;font-weight:700}
-.brand span{font:600 19px Arial;color:var(--teal);letter-spacing:-.6px}
-.stamp{gap:12px;color:var(--teal);font-size:13px}
-.stamp i{width:8px;height:8px;border-radius:50%;background:#138871;box-shadow:0 0 0 4px #e1f4ee}
-.stamp span{border-left:1px solid var(--line);padding-left:13px;color:var(--muted)}
-.tabs{background:#f5f8f8;border-block:1px solid var(--line)}
-nav{gap:32px;overflow:auto}
-nav a{text-decoration:none;color:var(--muted);padding:14px 4px 12px;gap:9px;white-space:nowrap;border-bottom:3px solid transparent}
-nav b,.mono,code,pre,.count strong{font-family:Consolas,"Microsoft YaHei",monospace}
-nav b{font-size:13px;color:#688486}
-nav a[aria-current],nav a:hover{color:var(--teal);border-color:var(--teal);font-weight:700}
-nav a[aria-current] b{color:var(--teal)}
-.head{gap:15px;margin:26px 0 20px}
-h1,h2,p,pre{margin:0}
-h1{font-size:27px;letter-spacing:-.6px;line-height:1.4}
-p{color:var(--muted);font-size:14px;margin-top:6px;overflow-wrap:anywhere}
-.count{gap:12px;color:var(--muted);font-size:14px}
-.count strong{font-size:26px;color:var(--teal);margin-right:6px}
-.tools{margin-bottom:14px;gap:12px;flex-wrap:wrap}
-button,input{cursor:pointer}
-button{font:inherit;font-size:14px;border:1px solid var(--line);padding:7px 13px;border-radius:6px;color:#385456;background:white}
-.filters{gap:7px;flex-wrap:wrap}
-.filters span{font:600 14px Consolas,monospace;margin-left:4px}
-button:hover{background:#eff8f5}
-button[aria-pressed=true],.primary{background:var(--teal);border-color:var(--teal);color:#fff}
-.primary{padding:10px 15px;gap:8px}
-.primary:disabled{cursor:default;background:#e4efed;border-color:#c9dedb;color:#406967}
-.primary:enabled:hover{background:#064742}
-.meter{gap:10px;font-size:14px;color:var(--muted)}
-progress{width:104px;height:9px;accent-color:var(--teal)}
-.grid{border:1px solid var(--line);border-radius:8px;overflow:auto}
-table{width:100%;table-layout:fixed;border-collapse:collapse;min-width:700px;text-align:left;overflow-wrap:anywhere}
-.board table,.spark table{min-width:1020px}
-th,td{padding:11px 15px}
-th{background:#eff5f4;color:#3f5e5f;font-size:13px}
-td{border-top:1px solid var(--line);line-height:1.55;height:70px}
-.inbox td{height:75px}
-small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
-.mono{font-variant-numeric:tabular-nums}
-.raw{display:block;font-size:14px;white-space:pre-wrap;word-break:break-word;color:#1e4e54}
-mark{background:#cff1e6;color:#044b43;border-radius:2px}
-.badge{display:inline-block;padding:3px 8px;min-width:40px;text-align:center;border-radius:4px;font:700 14px/1.35 Consolas,"Microsoft YaHei",monospace}
-.P1{color:#b3361b;background:#ffebe4}
-.HOLD{color:#934605;background:#ffebcb}
-.P2{color:#244d84;background:#e7effc}
-.P3{color:#276256;background:#e4f3ee}
-[data-priority=HOLD]{background:#fffaf0}
-[data-priority=HOLD] td:first-child{box-shadow:inset 3px 0 #e08a25}
-[data-priority=P1] td:first-child{box-shadow:inset 3px 0 #d4512c}
-tbody tr:hover{background:#f4f9f8}
-.reason,.bad{color:#a64219}
-.ok,#status{color:var(--teal)}
-.board :is(th,td):last-child{text-align:center}
-input{width:19px;height:19px;accent-color:var(--teal);margin:0;vertical-align:middle}
-.note,#status{margin-top:13px;font-size:13px}
-#empty{padding:14px;text-align:center}
-.pair,.compare{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-article,aside{border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
-article{padding:26px;border-top:4px solid var(--teal);min-width:0;align-self:stretch}
-article.warn{border-top-color:#cd542d}
-.eyebrow{font-weight:bold;color:var(--teal);font-size:14px;margin-bottom:14px}
-.warn .eyebrow{color:#ae401f}
-h2{font-size:19px}
-article p{margin-bottom:22px}
-pre{white-space:pre-wrap;color:#95390f;background:#fff3eb;padding:16px;border-radius:5px}
-.file{gap:12px;border-top:1px solid var(--line);padding:14px 0}
-.file code{white-space:nowrap}
-.digest{gap:22px;margin-top:20px;padding:17px 22px;background:#eff6f5;color:var(--teal);overflow-wrap:anywhere}
-.compare{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}
-aside{padding:15px 20px}
-aside h2{font-size:17px;margin-bottom:10px}
-aside h2 span{float:right;color:var(--teal)}
-.test{border-top:1px solid var(--line);padding:8px 0;font-size:14px}
-.review{background:#fff4e0;padding:9px 12px;color:#88420d}
-footer.wrap{margin-top:24px;padding:15px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);gap:12px;flex-wrap:wrap}
-@media(max-height:880px){.bar{height:62px}.head{margin:17px 0 15px}td{height:64px;padding-block:8px}footer.wrap{margin-top:17px}}
-@media(max-width:1140px){.wrap{width:95%}.compare{grid-template-columns:1fr}nav{gap:20px}}
-@media(max-width:780px){
-  .wrap{width:92%}.bar,.head,.digest{align-items:start;flex-direction:column;height:auto}
-  .bar{padding:14px 0;gap:10px}.stamp{font-size:12px;gap:8px}.stamp span{padding-left:8px}
-  .head{margin:18px 0}.count strong{font-size:21px}.pair{grid-template-columns:1fr}
-  nav{gap:16px}nav a{font-size:14px;gap:5px}button{padding:6px 10px}
-  .board table,.board tbody,.board tr,.board td{display:block;min-width:0;width:100%}
-  .board thead{display:none}.board tr{position:relative;padding:14px;border-bottom:1px solid var(--line)}
-  .board td{border:0;padding:3px 0;height:auto}.board td:nth-child(-n+4){display:inline-block;width:auto;margin-right:11px;vertical-align:middle;box-shadow:none!important}
-  .board td:nth-child(6):before{content:'建议　';font-weight:bold;color:var(--teal)}
-  .board td:last-child{position:absolute;top:20px;right:12px;width:auto}
-  .board td:nth-child(4){margin-right:35px}.board small.mono{font-size:12px}
+<title>接班线 · ShiftProof</title>
+<style>:root{
+ --ink:#1d2026;--secondary:#5e6673;--faint:#747c87;--line:#e4e6ea;--blue:#0064d6;
+ --selection:#086fe6;--mono:"SFMono-Regular",Consolas,"PingFang SC","Microsoft YaHei UI",monospace;
+ --rail:clamp(210px,16.8vw,269px);--list:clamp(318px,25.3vw,410px);
+ font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+ color:var(--ink);background:#f2f5fa;font-synthesis:none;-webkit-font-smoothing:antialiased
 }
-</style></head><body>
-<header><div class="wrap bar">
-  <div class="brand">
-    <svg width="37" height="37" viewBox="0 0 38 38" fill="none" aria-hidden="true">
-      <rect width="38" height="38" rx="9" fill="#075d58"/>
-      <path d="M6 13H22L18 9M32 25H16L20 29" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M8 25H11L27 13H30" stroke="#7ee2c6" stroke-width="2.5"/>
-    </svg>接班线 <span>ShiftProof</span>
-  </div>
-  <div class="stamp"><i></i> 本地运行 <span>合成工单</span><span>批次 <b class="mono" id="run">2d1f41b7db18</b></span></div>
-</div></header>
-<div class="tabs"><nav class="wrap"><a href="#input"><b>01</b>原始队列</a><a href="#spark"><b>02</b>本地推理</a><a href="#gate"><b>03</b>交付检查</a><a href="#board"><b>04</b>交接清单</a><a href="#check"><b>05</b>结果复核</a></nav></div>
-<main class="wrap">
-<section id="input" hidden>
-  <div class="head"><div><h1>原始工单队列</h1><p>接班前先核对影响范围和原始描述。保留缺失信息，方便追问。</p></div>
-  <div class="count">工单 <strong>6</strong> 范围未知 <strong>1</strong></div></div>
-  <div class="grid inbox"><table><thead><tr><th style="width:13%">工单</th><th style="width:14%">收到时间</th><th style="width:15%">影响范围</th><th style="width:58%">用户原话</th></tr></thead><tbody>
-  <tr><td><b class="mono">Q-01</b></td><td class="mono">17:06</td>
-  <td>单人</td><td>急急急！明天培训要用，请问在哪里修改看板的背景色？</td></tr>
-  <tr><td><b class="mono">Q-02</b></td><td class="mono">17:11</td>
-  <td>全员</td><td>所有门店都登不进收银系统，无法结账，目前没有替代办法。</td></tr>
-  <tr><td><b class="mono">Q-03</b></td><td class="mono">17:19</td>
-  <td>部门</td><td>采购部批量导出报错，逐页导出正常，今天还要交报表。</td></tr>
-  <tr><td><b class="mono">Q-04</b></td><td class="mono">17:26</td>
-  <td><span class="badge HOLD">未知</span></td><td>又不行了，跟上次一样，马上帮忙处理！</td></tr>
-  <tr><td><b class="mono">Q-05</b></td><td class="mono">17:34</td>
-  <td>全员</td><td>刚才全员登录中断，现已恢复，大家都能登录了，只想了解原因。</td></tr>
-  <tr><td><b class="mono">Q-06</b></td><td class="mono">17:42</td>
-  <td>单人</td><td>只有我同步失败，提示版本冲突，可以先在本地保存草稿。</td></tr></tbody></table></div>
-</section>
-<section id="spark" hidden>
-  <div class="head"><div><h1>Spark 原始响应</h1>
-    <p>XHToken/Spark-X2.6-1.7B-GGUF · <code>547ea7e236a6</code></p></div>
-    <div class="count">逐条耗时合计 <strong>12.63 s</strong></div></div>
-  <div class="grid spark"><table><thead><tr><th style="width:9%">工单</th><th style="width:80%">模型返回的正文 · 原样显示</th><th style="width:11%">耗时</th></tr></thead><tbody>
-  <tr><td><b class="mono">Q-01</b><small class="mono">17:06</small></td><td><code class="raw">{&quot;category&quot;: &quot;设置&quot;, &quot;priority&quot;: &quot;P2&quot;, &quot;quote&quot;: &quot;修改看板的背景色&quot;, &quot;action&quot;: &quot;指引修改看板背景色步骤&quot;}</code></td>
-  <td class="mono">2920 ms</td></tr>
-  <tr><td><b class="mono">Q-02</b><small class="mono">17:11</small></td><td><code class="raw">{&quot;category&quot;: &quot;登录&quot;, &quot;priority&quot;: &quot;P1&quot;, &quot;quote&quot;: &quot;所有门店都登不进收银系统&quot;, &quot;action&quot;: &quot;安排技术排查门店登录问题&quot;}</code></td>
-  <td class="mono">2141 ms</td></tr>
-  <tr><td><b class="mono">Q-03</b><small class="mono">17:19</small></td><td><code class="raw">{&quot;category&quot;: &quot;导出&quot;, &quot;priority&quot;: &quot;P2&quot;, &quot;quote&quot;: &quot;采购部批量导出报错&quot;, &quot;action&quot;: &quot;指导逐页导出并协助处理报表提交&quot;}</code></td>
-  <td class="mono">2149 ms</td></tr>
-  <tr><td><b class="mono">Q-04</b><small class="mono">17:26</small></td><td><code class="raw">{&quot;category&quot;: &quot;登录&quot;, &quot;priority&quot;: &quot;P1&quot;, &quot;quote&quot;: &quot;又不行了，跟上次一样&quot;, &quot;action&quot;: &quot;联系技术排查并优先处理&quot;}</code></td>
-  <td class="mono">1788 ms</td></tr>
-  <tr><td><b class="mono">Q-05</b><small class="mono">17:34</small></td><td><code class="raw">{&quot;category&quot;: &quot;登录&quot;, &quot;priority&quot;: &quot;P3&quot;, &quot;quote&quot;: &quot;全员登录中断&quot;, &quot;action&quot;: &quot;提供登录中断原因说明&quot;}</code></td>
-  <td class="mono">1746 ms</td></tr>
-  <tr><td><b class="mono">Q-06</b><small class="mono">17:42</small></td><td><code class="raw">{&quot;category&quot;: &quot;同步&quot;, &quot;priority&quot;: &quot;P2&quot;, &quot;quote&quot;: &quot;只有我同步失败&quot;, &quot;action&quot;: &quot;指导本地保存草稿并重启同步&quot;}</code></td>
-  <td class="mono">1883 ms</td></tr></tbody></table></div>
-  <p class="note">此处保留模型原文。交接清单中的转人工标记和复核理由由本地规则决定。</p>
-</section>
-<section id="gate" hidden>
-  <div class="head"><div><h1>交付前的文件检查</h1><p>SparkACEHarness · <code>241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6</code></p></div></div>
-  <div class="pair">
-    <article class="warn"><div class="eyebrow">01 &nbsp; / &nbsp; 故障测试</div><h2>异常文件被拦截</h2>
-      <p>保留磁盘检查返回的错误信息，定位未通过的文件。</p><pre>Delivery check:
-- handoff.csv is empty. Correct it, regenerate the file at the same path, and publish it with artifact.</pre></article>
-    <article><div class="eyebrow">02 &nbsp; / &nbsp; 正式交付</div><h2>核对工具返回的文件</h2>
-      <p>本地调用 <code>artifact</code></p>
-      <div class="file"><b class="mono">handoff.csv</b><code>1338 bytes</code></div>
-    </article>
-  </div>
-  <div class="digest"><b>CSV · SHA-256</b><code>023aab0303265920da1170037cc74f61ac52da31ce8d237fae4e1e85bc55f7ad</code></div>
-  <p class="note">工具记录用于核对文件名和大小。打开「结果复核」可逐条对照工单及预设优先级。</p>
-</section>
-<section id="board">
-  <div class="head"><div><h1>交接清单</h1><p>核对原话与建议，逐条勾选。转人工的工单须补充信息，勾选不会解除转交。</p></div>
-  <button id="export" class="primary" disabled><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>导出核对记录</button></div>
-  <div class="tools"><div class="filters"><button data-filter="" aria-pressed="true">全部
-      <span >6</span></button><button data-filter="P1" aria-pressed="false">P1
-      <span >1</span></button><button data-filter="P2" aria-pressed="false">P2
-      <span >3</span></button><button data-filter="P3" aria-pressed="false">P3
-      <span >1</span></button><button data-filter="HOLD" aria-pressed="false">转人工
-      <span >1</span></button><button data-filter="open" aria-pressed="false">待核
-      <span id="pending">6</span></button></div><div class="meter">人工已核 <b id="reviewed">0 / 6</b><progress value="0" max="6"></progress></div></div>
-  <div class="grid board"><table><thead><tr><th style="width:9%">工单</th><th style="width:9%">优先级</th><th style="width:10%">分类</th><th style="width:9%">影响范围</th><th style="width:33%">原话与证据</th><th style="width:24%">下一步建议</th><th style="width:6%">已核</th></tr></thead><tbody>
-  <tr data-priority="P2"><td><b class="mono">Q-01</b><small class="mono">17:06</small></td>
-    <td><span class="badge P2">P2</span></td><td>设置</td><td>单人</td>
-    <td>急急急！明天培训要用，请问在哪里<mark>修改看板的背景色</mark>？</td><td>指引修改看板背景色步骤</td>
-    <td><input type="checkbox" aria-label="已核对 Q-01" autocomplete="off"></td></tr>
-  <tr data-priority="P1"><td><b class="mono">Q-02</b><small class="mono">17:11</small></td>
-    <td><span class="badge P1">P1</span></td><td>登录</td><td>全员</td>
-    <td><mark>所有门店都登不进收银系统</mark>，无法结账，目前没有替代办法。</td><td>安排技术排查门店登录问题</td>
-    <td><input type="checkbox" aria-label="已核对 Q-02" autocomplete="off"></td></tr>
-  <tr data-priority="P2"><td><b class="mono">Q-03</b><small class="mono">17:19</small></td>
-    <td><span class="badge P2">P2</span></td><td>导出</td><td>部门</td>
-    <td><mark>采购部批量导出报错</mark>，逐页导出正常，今天还要交报表。</td><td>指导逐页导出并协助处理报表提交</td>
-    <td><input type="checkbox" aria-label="已核对 Q-03" autocomplete="off"></td></tr>
-  <tr data-priority="HOLD"><td><b class="mono">Q-04</b><small class="mono">17:26</small></td>
-    <td><span class="badge HOLD">HOLD</span></td><td>待核</td><td>未知</td>
-    <td><mark>又不行了，跟上次一样</mark>，马上帮忙处理！</td><td>追问功能、影响人数和报错截图<small class="reason">缺少影响范围，强制人工追问</small></td>
-    <td><input type="checkbox" aria-label="已核对 Q-04" autocomplete="off"></td></tr>
-  <tr data-priority="P3"><td><b class="mono">Q-05</b><small class="mono">17:34</small></td>
-    <td><span class="badge P3">P3</span></td><td>登录</td><td>全员</td>
-    <td>刚才<mark>全员登录中断</mark>，现已恢复，大家都能登录了，只想了解原因。</td><td>提供登录中断原因说明</td>
-    <td><input type="checkbox" aria-label="已核对 Q-05" autocomplete="off"></td></tr>
-  <tr data-priority="P2"><td><b class="mono">Q-06</b><small class="mono">17:42</small></td>
-    <td><span class="badge P2">P2</span></td><td>同步</td><td>单人</td>
-    <td><mark>只有我同步失败</mark>，提示版本冲突，可以先在本地保存草稿。</td><td>指导本地保存草稿并重启同步</td>
-    <td><input type="checkbox" aria-label="已核对 Q-06" autocomplete="off"></td></tr></tbody></table></div>
-  <p id="empty" hidden>该筛选条件下没有工单。</p>
-  <p class="note"><mark>高亮</mark> 标出与原文一致的证据片段。核对进度仅在当前页面保留，离开前请导出。</p>
-  <div role="status" id="status"></div>
-</section>
-<section id="check" hidden>
-  <div class="head"><div><h1>交付结果复核</h1>
-    <p>预设优先级与交付值逐条对照。自动检查无法代替人工签收。</p></div>
-    <div class="count">逐条一致 <strong>5 / 6</strong></div></div>
-  <div class="compare">
-    <div class="grid "><table><thead><tr><th style="width:13%">工单</th><th style="width:48%">原话与证据</th><th style="width:13%">预设</th><th style="width:13%">交付</th><th style="width:13%">对照</th></tr></thead><tbody>
-    <tr><td><b class="mono">Q-01</b><small class="mono">17:06</small></td><td>急急急！明天培训要用，请问在哪里<mark>修改看板的背景色</mark>？</td><td><span class="badge P3">P3</span></td><td><span class="badge P2">P2</span></td>
-    <td><b class="bad">有差异</b></td></tr>
-    <tr><td><b class="mono">Q-02</b><small class="mono">17:11</small></td><td><mark>所有门店都登不进收银系统</mark>，无法结账，目前没有替代办法。</td><td><span class="badge P1">P1</span></td><td><span class="badge P1">P1</span></td>
-    <td><b class="ok">一致</b></td></tr>
-    <tr><td><b class="mono">Q-03</b><small class="mono">17:19</small></td><td><mark>采购部批量导出报错</mark>，逐页导出正常，今天还要交报表。</td><td><span class="badge P2">P2</span></td><td><span class="badge P2">P2</span></td>
-    <td><b class="ok">一致</b></td></tr>
-    <tr><td><b class="mono">Q-04</b><small class="mono">17:26</small></td><td><mark>又不行了，跟上次一样</mark>，马上帮忙处理！</td><td><span class="badge HOLD">HOLD</span></td><td><span class="badge HOLD">HOLD</span></td>
-    <td><b class="ok">一致</b></td></tr>
-    <tr><td><b class="mono">Q-05</b><small class="mono">17:34</small></td><td>刚才<mark>全员登录中断</mark>，现已恢复，大家都能登录了，只想了解原因。</td><td><span class="badge P3">P3</span></td><td><span class="badge P3">P3</span></td>
-    <td><b class="ok">一致</b></td></tr>
-    <tr><td><b class="mono">Q-06</b><small class="mono">17:42</small></td><td><mark>只有我同步失败</mark>，提示版本冲突，可以先在本地保存草稿。</td><td><span class="badge P2">P2</span></td><td><span class="badge P2">P2</span></td>
-    <td><b class="ok">一致</b></td></tr></tbody></table></div>
-    <aside><h2>自动检查 <span>5 / 5</span></h2>
-      <div class="test"><b class="ok">✓ &nbsp;原文可追溯</b><small>6 / 6 有逐字引文，缺失时须转人工</small></div><div class="test"><b class="ok">✓ &nbsp;优先级和分类</b><small>模型分级 4/6，分类 5/6，交付分级 5/6</small></div><div class="test"><b class="ok">✓ &nbsp;阻断与催促</b><small>核对全员停摆、催促咨询与恢复事件</small></div><div class="test"><b class="ok">✓ &nbsp;缺少影响范围</b><small>Q-04 留给下一班追问</small></div><div class="test"><b class="ok">✓ &nbsp;文件交付</b><small>拦截空文件，修复后读回校验摘要</small></div>
-      <p class="review" id="manual">人工未签收</p>
-    </aside>
-  </div>
-</section>
-</main>
-<footer class="wrap"><span>Windows x64 · llama.cpp b13718 CPU · Node v24.24.0</span><span>SparkACEHarness · <code>241b2d51e9c5</code></span></footer>
-<script>(function activate() {
-  const find = selector => document.querySelector(selector)
-  const tabs = Array.from(document.querySelectorAll('nav a'))
-  function navigate() {
-    const target = tabs.find(tab => tab.hash === location.hash)?.hash || '#board'
-    for (const tab of tabs) {
-      const selected = tab.hash === target
-      find(tab.hash).hidden = !selected
-      if (selected) tab.setAttribute('aria-current', 'page')
-      else tab.removeAttribute('aria-current')
-    }
-    find('nav a[aria-current]').scrollIntoView({inline:'nearest',block:'nearest'})
-    window.scrollTo(0,0)
-  }
-  window.addEventListener('hashchange', navigate)
-  navigate()
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#c6cbd3 transparent}
+body,h1,h2,h3,p,pre{margin:0}
+body{overflow:hidden}
+button,a,input,summary{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,a,summary{cursor:pointer;transition:background-color .12s,color .12s;touch-action:manipulation}
+a{text-decoration:none}
+button{padding:0;border:0;background:transparent}
+button:disabled{color:#7a818d;cursor:default}
+button:not(:disabled):active{opacity:.8}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #3188ee;outline-offset:2px}
+[tabindex="-1"]:not(button):focus{outline:none}
+[hidden]{display:none!important}
+code,pre,kbd{font:13px/1.6 var(--mono);overflow-wrap:anywhere}
+pre{white-space:pre-wrap;padding:16px 18px;background:#f5f6f9;border-radius:11px;color:#414957}
+.ico{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.square,.symbol,.textbutton,.primary,.meta,.heading,.foot,.subject,.listtitle,.search,.brand,.toolbar,.local,.progress,.action,.decision,.decision h3,.sample,summary,.open,.chapter,.file,.hint,.verdict,.checks p,.completed{display:flex;align-items:center}
+.square,.symbol{justify-content:center}
+.square{width:34px;height:34px;border-radius:8px;color:#49525f;flex:none}
+.square:hover:enabled,.textbutton:enabled:hover,a.textbutton:hover{background:#edf1f7;color:var(--blue)}
+.square:disabled{color:#abb0b9}
+.space{flex:1}
+.rail-toggle,.close-rail,.back{display:none}
+#app{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);height:100vh;height:100dvh;
+ background:linear-gradient(155deg,#e3eefb 0,#edf1f7 27%,#f5f6f9 65%,#e3edf8 100%)}
+#workspace,#board,.reading,.pane,#record,#reader,#page,#queue,.listhead,#rail{min-width:0;min-height:0}
+#workspace{background:white}
+#rail{display:flex;flex-direction:column;background:rgba(247,249,252,.52);backdrop-filter:blur(28px) saturate(145%);border-right:1px solid #151d361c;overflow:auto}
+.brand{gap:12px;padding:27px 23px 18px;font-size:20px;font-weight:650;letter-spacing:-.5px;line-height:1.25}
+.brand small{font-size:13px;font-weight:500;letter-spacing:0;color:#59677b;display:block;margin-top:2px}
+#rail nav{padding:0 13px 20px}
+nav h2{font-size:12px;color:#606b7f;letter-spacing:.5px;font-weight:600;margin:24px 11px 7px}
+nav h2:first-child{margin-top:12px}
+nav a,nav button{border-radius:9px;padding:0 12px;display:flex;align-items:center;gap:11px;text-align:left;width:100%;min-height:39px;margin:2px 0;font-size:14.5px;font-weight:500}
+nav .ico{color:#0b6cdb;width:19px;height:19px}
+nav a:hover,nav button:hover{background:#63789511}
+nav [aria-current]{background:#277eef20;color:#0058be;font-weight:600}
+nav [aria-current]:hover{background:#277eef29}
+nav button>span{color:var(--secondary);font-size:13px}
+nav .counter{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;font-weight:500;color:#536176}
+nav [aria-current] .counter{color:#005abe}
+nav [data-filter=P1] .ico{color:#d63c34}
+nav [data-filter=P2] .ico{color:#2075d4}
+nav [data-filter=P3] .ico{color:#28877f}
+nav [data-filter=HOLD] .ico{color:#bf6700}
+.local{margin:auto 14px 0;border-top:1px solid #1b375516;padding:18px 5px 20px 10px;gap:10px;color:#4b586a;font-size:13px;font-weight:500}
+.local code{display:block;color:#657084;font-size:12px}
+.local button,.listtitle #sort,.completed{margin-left:auto}
+#board{height:100%;display:grid;grid-template-columns:var(--list) minmax(0,1fr)}
+.pane,.reading,#record{height:100%;display:flex;flex-direction:column}
+.pane{border-right:1px solid #dfe3e8}
+.listhead{padding:23px 22px 15px;flex:none}
+.listtitle{gap:9px;margin-bottom:16px}
+h1{font-size:27px;font-weight:650;line-height:1.32;letter-spacing:-.7px}
+.listtitle h1{font-size:23px}
+#count{font-weight:600;color:#596475;background:#eff1f5;font-size:13px;line-height:23px;min-width:24px;text-align:center;border-radius:7px;padding:0 6px}
+#sort{margin-right:-6px}
+#sort[aria-pressed=true]{color:var(--blue);background:#eaf3ff}
+#sort[aria-pressed=true] svg{transform:scaleX(-1)}
+.search{background:#f0f2f5;border-radius:10px;gap:7px;padding:0 10px;height:38px;color:#687380}
+.search .ico{width:17px;height:17px;stroke-width:2.1}
+.search input{background:none;border:0;outline:none;min-width:0;flex:1;font-size:14px;color:var(--ink);padding:0}
+.search input::placeholder{color:#687380}
+.search:focus-within{outline:3px solid #3693ff73;background:#fff;box-shadow:inset 0 0 0 1px var(--blue)}
+.search kbd{font:12px "Segoe UI",sans-serif;white-space:nowrap}
+.search:focus-within kbd,.search input:not(:placeholder-shown)+kbd{display:none}
+#queue,#reader,#page{overflow:auto;overscroll-behavior:contain;flex:1}
+#queue{padding:0 10px 8px;scroll-padding-block:6px}
+.ticket{display:block;position:relative;width:100%;padding:clamp(11px,1.6vh,20px) 14px;min-height:96px;text-align:left;line-height:1.5;border-radius:12px}
+.ticket:not(:last-child)::after{content:'';height:1px;position:absolute;bottom:0;left:14px;right:10px;background:var(--line)}
+.ticket:has(+ .ticket[aria-pressed=true])::after,.ticket[aria-pressed=true]::after{display:none}
+.ticket:hover{background:#f4f6f8}
+.ticket:focus-visible{outline-offset:-3px;outline-width:2px}
+.ticket[aria-pressed=true]{color:#fff;background:var(--selection)}
+.ticket[aria-pressed=true]:focus-visible{outline-color:#fff}
+.subject{justify-content:space-between;gap:9px}
+.subject b{font-size:16px;font-weight:600;letter-spacing:-.2px}
+time,.foot,.meta,.step,.elapsed,.progress,#position,.chapter>span{font-variant-numeric:tabular-nums}
+time{font-size:13px;color:var(--secondary)}
+.excerpt{display:block;color:var(--secondary);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:5px 0 8px}
+.foot{color:#5e6879;gap:7px;font-size:12.5px;font-weight:500}
+.foot i,.meta i{background:currentColor;width:3px;height:3px;border-radius:100%;opacity:.6;margin:0 2px}
+.dot{background:var(--tint);width:8px;height:8px;border-radius:100%}
+.P1{--tint:#e4473f;--fg:#b7251c;--bg:#fff0ee}
+.P2{--tint:#3384e8;--fg:#0c5dba;--bg:#eaf3ff}
+.P3{--tint:#26978b;--fg:#147164;--bg:#e4f6f1}
+.HOLD{--tint:#ee9219;--fg:#965000;--bg:#fff1d8}
+.unknown{--tint:#6c717c;--fg:#545d68;--bg:#eef0f3}
+.ticket[aria-pressed=true] :is(time,.excerpt,.foot,.completed){color:#fff}
+.ticket[aria-pressed=true] .dot{background:#fff}
+.completed{color:#157560;gap:4px}
+.completed svg{width:14px;height:14px}
+.progress{color:#616b79;font-size:13px;justify-content:space-between;gap:24px;padding:17px 24px;border-top:1px solid #e9ebef}
+progress{appearance:none;height:5px;flex:1;min-width:24px;border:0;border-radius:8px;overflow:hidden;background:#e8ebef;accent-color:var(--selection)}
+progress::-webkit-progress-bar{background:#e8ebef}
+progress::-webkit-progress-value{background:var(--selection);border-radius:6px}
+.toolbar{gap:6px;min-height:65px;padding:0 26px 0 21px;flex:none;border-bottom:1px solid var(--line);background:#ffffffed;backdrop-filter:blur(20px)}
+.toolbar #position{color:var(--secondary);font-size:14px;margin-left:7px}
+.toolbar .ico{width:18px;height:18px;stroke-width:1.9}
+.textbutton,.primary{font-weight:500;font-size:14px;border-radius:9px;gap:6px;justify-content:center;padding:0 12px;height:35px;color:var(--blue);width:max-content}
+.primary{background:#066cde;color:#fff;padding:0 15px;gap:7px}
+.primary:hover:enabled{background:#005cc7}
+.primary:disabled{background:#e8edf3;color:#707888}
+.primary[aria-pressed=true]{background:#e6f4ed;color:#106745}
+.primary[aria-pressed=true]:hover{background:#dceee4}
+.sheet{max-width:856px;margin:auto;padding:clamp(34px,5.3vh,62px) clamp(32px,4.6vw,78px) 36px}
+.meta{color:var(--secondary);gap:10px;font-size:14px;flex-wrap:wrap}
+.meta b{color:#414a57;font-weight:600}
+.heading{margin-top:12px;gap:14px;flex-wrap:wrap}
+.heading h1{font-size:clamp(26px,2.05vw,33px);font-weight:650}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:max-content;font:600 12.5px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei UI",sans-serif;background:var(--bg);color:var(--fg);padding:2px 8px;border-radius:6px;white-space:nowrap;vertical-align:middle}
+.heading .badge{padding:4px 10px;border-radius:8px;font-size:13px}
+h2{font-size:17px;font-weight:600;letter-spacing:-.2px}
+.message{margin:32px 0 29px}
+.message h2{display:flex;align-items:center;gap:8px;color:var(--secondary);font-weight:500;font-size:14px}
+.message h2 .ico{width:17px;height:17px}
+.message p{font-size:19px;line-height:1.85;margin-top:9px;letter-spacing:.1px;overflow-wrap:anywhere}
+mark{color:inherit;background:#e0efff;border-radius:4px;padding:2px 0}
+.action{align-items:flex-start;gap:15px;border-radius:16px;background:#f0f6ff;padding:21px 22px}
+.symbol{border-radius:11px;flex:none;width:37px;height:37px}
+.symbol .ico{width:21px;height:21px}
+.action .symbol{background:#dcecff;color:#0567cc}
+.action.pending{background:#fff6e8}
+.action.pending .symbol{background:#ffe9c8;color:#ab5904}
+.action h2{font-size:14px;color:#085dae}
+.action.pending h2{color:#995001}
+.action p{font-size:18px;font-weight:600;line-height:1.6;margin:5px 0}
+.action small{color:#5b626e;font-size:13px;line-height:1.65;display:block}
+.basis{margin:32px 0 6px}
+.basis>h2{margin-bottom:7px}
+.decision{gap:15px;padding:17px 0;align-items:flex-start}
+.decision+.decision{border-top:1px solid #edf0f4}
+.violet{background:#f0edff;color:#7152d1}
+.blue{background:#e9f3ff;color:#0b6cdb}
+.orange{background:#fff0d8;color:#a65400}
+.green{background:#e3f6ec;color:#177a4d}
+.decision h3{font-size:15px;font-weight:600;gap:10px;flex-wrap:wrap;margin:0}
+.decision h3>span:last-child{color:var(--secondary);font-size:14px;font-weight:400}
+.decision p,.evidence p,.flow p,.chapter p,.spark details p,.empty p{font-size:14px;color:var(--secondary);line-height:1.7;margin-top:5px}
+details summary{list-style:none;border-radius:6px;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary>.ico{width:15px;height:15px;stroke-width:2}
+details[open]>summary>.ico{transform:rotate(90deg)}
+.evidence{border-top:1px solid var(--line);padding:14px 0}
+.evidence summary{color:var(--blue);font-size:14px;min-height:32px}
+.evidence summary span{color:var(--secondary);font-size:13px;margin-left:auto;font-variant-numeric:tabular-nums}
+.evidence summary:hover{text-decoration:underline}
+.evidence pre{margin:12px 0}
+.evidence a{padding-left:0}
+.sample,.hint{font-size:13px;line-height:1.6;color:var(--secondary);gap:8px;margin-top:21px;align-items:flex-start}
+.sample .ico,.hint .ico{width:16px;height:16px;margin-top:2px}
+.empty{display:flex;flex-direction:column;text-align:center;justify-content:center;align-items:center;min-height:70%;padding:24px}
+.empty>.ico{width:42px;height:42px;color:#8094b0;stroke-width:1.25;margin:0 0 15px}
+.empty button{margin-top:16px}
 
-  const filters = Array.from(document.querySelectorAll('[data-filter]'))
-  const rows = Array.from(document.querySelectorAll('tr[data-priority]'))
-  const reviewed = row => row.querySelector('input').checked
-  let filter = ''
-  function update() {
-    const done = rows.filter(reviewed).length
-    for (const row of rows) {
-      row.hidden = filter === 'open' ? reviewed(row) : Boolean(filter && row.dataset.priority !== filter)
-    }
-    for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === filter))
-    find('#empty').hidden = rows.some(row => !row.hidden)
-    find('#pending').textContent = rows.length - done
-    find('#reviewed').textContent = done + ' / ' + rows.length
-    find('#manual').textContent = done ? '人工已核 ' + done + ' / ' + rows.length + ' · 尚未签收' : '人工未签收'
-    find('#export').disabled = !done
-    find('progress').value = done
-    find('#status').textContent = ''
+.step{font-size:13px;color:var(--secondary)}
+.chapter-body{max-width:1140px;margin:auto;padding:38px clamp(34px,4.6vw,78px)}
+.chapter{justify-content:space-between;gap:16px;margin-bottom:28px}
+.chapter>span,.checks h2 span{font-size:14px;font-weight:500;color:var(--secondary)}
+.chapter p{margin-top:8px;overflow-wrap:anywhere}
+.columns,.records article{display:grid;grid-template-columns:var(--cols);align-items:center;gap:16px;padding:16px 17px}
+.columns{font-size:13px;font-weight:500;color:#526072;background:#f3f5f8;padding-block:12px;border-radius:9px}
+.records article{border-bottom:1px solid var(--line);min-height:65px}
+.records article:hover{background:#fafbfd}
+.rowtitle time{display:block;margin-top:4px}
+.input{--cols:108px 130px minmax(0,1fr)}
+.input article{padding-block:19px}
+.input .source{font-size:16px;line-height:1.65}
+.spark{--cols:85px minmax(0,1fr) 80px}
+.spark article{padding-block:15px}
+.spark .columns span:last-child,.elapsed{text-align:right}
+.spark details{min-width:0}
+.spark details>summary{align-items:flex-start;gap:10px}
+.spark details>summary>.ico{color:var(--blue);margin-top:5px}
+.spark details>summary:hover{color:var(--blue)}
+.spark details p{margin:10px 0}
+.spark .evidence{border:0}
+.raw{white-space:pre-wrap;font-size:14px;line-height:1.7;word-break:break-word}
+.elapsed{font-size:14px;color:#435266}
+.open{gap:3px;width:max-content;min-height:26px;border-radius:5px;font-size:14px;color:var(--blue);font-weight:600}
+.open:hover{text-decoration:underline}
+.open .ico{width:13px;height:13px}
+.check{--cols:91px minmax(170px,1.8fr) 1fr 1fr 1fr 90px}
+.check article{padding-block:12px;min-height:55px}
+.check article b{font-weight:500}
+.verdict{gap:6px;font-size:14px;font-weight:500}
+.verdict .ico,.checks .ico{width:17px;height:17px}
+.ok{color:#13724b}
+.diff{color:#aa4b05}
+.checks{margin-top:28px}
+.checks h2{margin-bottom:12px}
+.checks h2 span{margin-left:8px}
+.checks p{font-size:14px;gap:10px;margin:8px 0}
+.checks b{font-weight:500;color:var(--ink);width:135px}
+.checks p span{color:var(--secondary)}
+.gate{max-width:980px}
+.flow{padding:4px 0 0}
+.flow article{display:grid;position:relative;grid-template-columns:40px minmax(0,1fr);gap:18px;padding:0 0 36px}
+.flow article:first-child::after{position:absolute;content:'';width:1px;background:#dadddf;top:48px;bottom:12px;left:18px}
+.flow h2{margin:4px 0 8px;font-size:18px}
+.flow .badge{margin-left:8px}
+.flow pre,.file{margin-top:16px}
+.file{gap:10px;background:#f5f8fc;border-radius:10px;padding:17px;color:#354459}
+.file .ico{color:var(--blue)}
+.file span{margin-left:auto;font-size:14px}
+.fingerprint{margin-top:16px;color:var(--secondary)}
+.fingerprint b{font-size:13px;font-weight:500;display:block;margin-bottom:3px}
+.follow{padding-left:0;margin-top:8px}
+#status:not(:empty){position:fixed;z-index:10;bottom:24px;left:50%;transform:translateX(-50%);background:#242a34ee;color:white;border-radius:12px;box-shadow:0 4px 16px #2339651c;padding:12px 21px;max-width:90vw;width:max-content;font-size:14px;pointer-events:none}
+#shortcuts{border:1px solid #1e29421a;box-shadow:0 18px 55px #19284129;border-radius:20px;width:min(380px,93vw);padding:24px;color:var(--ink)}
+#shortcuts::backdrop{background:#20293635}
+#shortcuts h2{margin:6px 0 20px}
+#shortcuts button{float:right}
+#shortcuts p{display:flex;justify-content:space-between;margin:12px 0;font-size:14px;gap:10px}
+#shortcuts kbd{background:#eff2f6;border-radius:5px;padding:1px 7px}
+@media(max-height:830px){
+  .brand{padding-block:18px 8px}nav h2{margin-top:16px}nav a,nav button{min-height:35px}
+  .listhead{padding-block:17px 11px}.listtitle{margin-bottom:11px}
+  .ticket{min-height:88px;padding-block:10px}.excerpt{margin:3px 0 6px}
+  .sheet{padding-block:26px}.message{margin:22px 0}.basis{margin-top:24px}
+  .action{padding:17px 20px}.decision{padding:13px 0}.sample{margin-top:6px}
+  .toolbar{min-height:58px}.chapter-body{padding-block:26px}.chapter{margin-bottom:20px}
+}
+@media(max-width:1160px){
+  .sheet{padding-inline:28px}.toolbar{padding-inline:16px;gap:3px}
+  .toolbar #position{margin-left:1px}.toolbar .primary{padding-inline:11px}
+  .check{--cols:75px minmax(140px,1.8fr) 1fr 1fr 1fr 74px}
+}
+@media(max-width:1040px){
+  #app{grid-template-columns:minmax(0,1fr)}
+  #rail{position:fixed;z-index:4;inset:0 auto 0 0;width:min(300px,89vw);display:none;background:#f1f5fbd9;box-shadow:12px 0 42px #0001}
+  #app.drawer #rail{display:flex}
+  #veil{position:fixed;z-index:3;inset:0;background:#11244032}
+  .rail-toggle,.close-rail{display:flex}
+  .close-rail{margin-left:auto}
+  .listhead{padding-inline:15px}.listtitle{gap:6px}
+  .sheet{padding-inline:23px}.search{height:40px}
+  .reading .toolbar{padding-inline:12px}
+}
+@media(max-width:860px){
+  :root{--list:300px}
+  .chapter-body{padding-inline:22px}.columns,.records article{gap:10px;padding-inline:11px}
+  .toolbar .textbutton,.toolbar .primary{font-size:13px;padding-inline:8px}
+  .message p{font-size:17px}
+  .heading{gap:10px}.heading h1{font-size:24px}
+  .action{padding:16px;gap:10px}
+  .action p{font-size:16px}
+}
+@media(max-width:760px){
+  #board{display:block}
+  #board:not(.show-detail) .reading,#board.show-detail .pane{display:none}
+  .pane{border:0}.back{display:flex}
+  .square{width:38px;height:38px}
+  .listhead{padding:16px 16px 9px}
+  .listtitle{margin-bottom:12px}.listtitle h1{font-size:22px}
+  .ticket{padding:15px 14px}.search kbd{display:none}
+  .toolbar{min-height:58px;gap:1px;padding-inline:10px}
+  .toolbar .textbutton,.toolbar .primary{height:38px;font-size:14px}
+  #reader .sheet{padding:27px 22px 40px}
+  .meta{font-size:13px;gap:6px}.heading h1{font-size:24px}
+  .heading .badge{padding-inline:7px;font-size:12px}
+  .message{margin:25px 0 21px}.message p{font-size:18px}
+  .basis{margin-top:24px}.decision{padding-block:14px}
+  .step{font-size:12px}.chapter-body{padding:24px 18px}
+  .chapter{display:block;margin-bottom:15px}.chapter h1{font-size:24px}
+  .chapter>span:not(:empty){display:block;margin-top:10px;color:var(--blue)}
+  .columns{display:none}
+  .records{border-top:1px solid var(--line)}
+  .records article{display:flex;flex-wrap:wrap;padding:15px 0;gap:9px 14px}
+  .rowtitle{display:flex;align-items:center;gap:12px}
+  .rowtitle time{margin:0}.scope,.elapsed,.verdict{margin-left:auto;font-size:13px}
+  .input .source,.spark article details{width:100%;order:4}
+  .spark article details summary{gap:5px}
+  .check article{gap:10px}.check article b{font-size:14px}
+  .check article .badge{order:3;padding-inline:6px;font-size:12px}
+  .check article .badge::before{font-weight:400;margin-right:5px}
+  .check article .badge:nth-child(3){margin-left:0}
+  .check article::after{content:'';order:2;flex-basis:100%;height:0}
+  .check article .badge:nth-child(3)::before{content:'预设'}
+  .check article .badge:nth-child(4)::before{content:'模型'}
+  .check article .badge:nth-child(5)::before{content:'交接'}
+  .checks p{flex-wrap:wrap;gap:3px 8px;margin-block:14px}.checks b{width:auto}
+  .checks p span{flex-basis:100%;padding-left:25px}
+  .flow article{grid-template-columns:32px minmax(0,1fr);gap:12px;padding-bottom:26px}
+  .flow .symbol{width:32px;height:32px}.flow article:first-child::after{left:16px;top:41px}
+  .flow h2{font-size:16px}.file{padding:11px;gap:5px;font-size:14px}.file span{font-size:12px}
+  .progress{padding-bottom:max(15px,env(safe-area-inset-bottom))}
+}
+@media(max-width:500px){
+  .toolbar #position{display:none}.reading .toolbar{padding-inline:5px 10px}
+  .toolbar .textbutton,.toolbar .primary{font-size:13px;gap:4px}
+  .toolbar .primary{padding-inline:10px}
+  #reader .sheet{padding-inline:19px}.heading{gap:8px}
+  .message p{font-size:17px}.evidence summary{font-size:13px}
+  .action .symbol{width:31px;height:31px;border-radius:9px}
+  .action small{font-size:13px}.decision{gap:12px}
+  .search input{font-size:16px}
+  .sample{margin-top:9px}
+}
+@media(max-width:365px){
+  .toolbar .primary .ico,.toolbar #export .ico{display:none}
+  .toolbar .square{width:32px}
+  .heading h1{font-size:21px}.heading .badge{font-size:11px}
+  .action .symbol{display:none}
+  .decision h3{gap:6px}.chapter-body{padding-inline:14px}
+  .check article{gap:6px}.check article .badge{padding-inline:4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(forced-colors:active){.ticket[aria-pressed=true],nav [aria-current]{outline:2px solid Highlight;outline-offset:-3px}}
+
+.legend{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:400;margin-left:4px;color:#536577}
+.legend::before{content:"";background:#dcecff;box-shadow:inset 0 -2px 0 #80b2f5;width:14px;height:12px;border-radius:3px}
+mark{background:#e5f1ff;box-shadow:inset 0 -2px 0 #8ab8f4;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#exportSmall{display:none}
+#keyhint{color:#576573}
+@media(max-width:760px){
+  #exportSmall{display:flex;padding:0 6px;font-size:13px}
+  #exportSmall .ico{width:16px;height:16px}
+  .progress{padding:9px 14px 10px 20px;gap:14px}
+  .input article{padding-block:10px}.input .source{font-size:15px;line-height:1.6}
+  .spark article{padding-block:12px}
+  .records .open{min-height:28px}
+  .step{font-size:11.5px}
+  .toolbar .textbutton{white-space:nowrap}
+  .checks p{line-height:1.6}
+  .checks h2,.checks p{break-inside:avoid}
+  .sheet .message .legend{font-size:12px}
+}
+@media(max-width:350px){
+  .step{max-width:133px;text-align:right}
+  .file{flex-wrap:wrap}
+  .file span{margin-left:0}
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="rail" aria-label="工作区">
+    <header class="brand">
+      <svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40">
+        <rect width="40" height="40" rx="12" fill="#0978f2"/>
+        <path d="M9 15h21l-6-6M31 25H10l6 6" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
+      </svg>
+      <div>接班线<small>ShiftProof</small></div>
+      <button data-icon="close" class="square close-rail" aria-label="关闭侧栏"></button>
+    </header>
+    <nav aria-label="交接工作台">
+      <h2>工作台</h2>
+      <a href="#board" data-filter="all" data-icon="inbox">全部工单</a>
+      <button data-filter="open" data-icon="clock">待核对</button>
+      <button data-filter="done" data-icon="check">已核对</button>
+      <h2>优先级</h2>
+      <button data-filter="P1" data-icon="high">紧急 <span>P1</span></button>
+      <button data-filter="P2" data-icon="medium">一般 <span>P2</span></button>
+      <button data-filter="P3" data-icon="low">低优先 <span>P3</span></button>
+      <button data-filter="HOLD" data-icon="person">转人工</button>
+      <h2>运行记录</h2>
+      <a href="#input" data-icon="stack">原始工单</a>
+      <a href="#spark" data-icon="spark">模型回复</a>
+      <a href="#gate" data-icon="box">交付检查</a>
+      <a href="#check" data-icon="compare">核验对照</a>
+    </nav>
+    <footer class="local"><span data-icon="desktop"></span><div>本地样例<code id="run">2d1f41b7db18</code></div><button class="square" data-icon="keys" id="help" aria-label="键盘快捷键" title="键盘快捷键"></button></footer>
+  </aside>
+  <div id="veil" hidden></div>
+  <main id="workspace">
+    <section id="board" aria-label="工单交接">
+      <div class="pane">
+        <div class="listhead">
+          <div class="listtitle"><button class="square rail-toggle" data-icon="sidebar" aria-label="打开侧栏"></button>
+          <h1 id="filterName">全部工单</h1><span id="count"></span>
+          <button class="square" id="sort" aria-label="切换收件时间顺序" data-icon="sort"></button></div>
+          <label class="search"><span data-icon="search"></span>
+            <input id="search" type="search" autocomplete="off" spellcheck="false" aria-label="搜索工单" placeholder="搜索编号、原文或建议">
+            <kbd id="keyhint">Ctrl K</kbd></label>
+        </div>
+        <div id="queue" aria-label="工单列表" role="group"></div>
+        <footer class="progress"><span id="reviewed"></span><progress aria-label="核对进度"></progress><button class="textbutton" id="exportSmall" data-icon="share" aria-label="导出核对记录">导出记录</button></footer>
+      </div>
+      <div class="reading">
+        <header class="toolbar">
+          <button class="square back" data-icon="left" aria-label="返回列表"></button>
+          <button class="square" id="prev" data-icon="up" aria-label="上一条工单" title="上一条"></button>
+          <button class="square" id="next" data-icon="down" aria-label="下一条工单" title="下一条"></button>
+          <span id="position"></span>
+          <div class="space"></div>
+          <button class="textbutton" id="export" data-icon="share" aria-label="导出核对记录" title="勾选后导出核对记录">导出记录</button>
+          <button class="primary" id="review" aria-pressed="false"></button>
+        </header>
+        <div id="reader" tabindex="-1" aria-label="工单详情"></div>
+      </div>
+    </section>
+    <section id="record" hidden aria-label="运行记录">
+      <header class="toolbar"><button class="square rail-toggle" data-icon="sidebar" aria-label="打开侧栏"></button>
+        <a class="textbutton" href="#board" data-icon="left">交接清单</a>
+        <div class="space"></div><span class="step" id="batch"></span></header>
+      <div id="page" tabindex="-1"></div>
+    </section>
+  </main>
+</div>
+<div id="status" role="status" aria-live="polite"></div>
+<dialog id="shortcuts" aria-labelledby="shortcut-title">
+  <button data-icon="close" class="square" aria-label="关闭快捷键提示"></button>
+  <h2 id="shortcut-title">键盘快捷键</h2>
+  <p>搜索工单 <kbd id="keylabel">Ctrl K</kbd></p><p>切换工单 <kbd>↑　↓</kbd></p>
+  <p>首条或末条 <kbd>Home　End</kbd></p><p>列表中切换核对状态 <kbd>Space</kbd></p>
+  <p>打开所选工单 <kbd>Enter</kbd></p><p>返回或清空搜索 <kbd>Esc</kbd></p>
+</dialog>
+<noscript>请在本地浏览器启用 JavaScript，或直接阅读同一目录下的 handoff.csv。</noscript>
+<script type="application/json" id="snapshot">{"run":"2d1f41b7db18","started":"2026-12-26T03:41:28.576Z","manifest":{"ACCEPTANCE.md":"c6e8275e9fd701c5ba30707aeba3b9d870f0c560ed4eec531b868b234cef55a0","example/queue.json":"176498a056a200c6c7fd0f5edd94bf439b1201b8c293af537478f34cb6f2a400","example/expected.json":"497d1b60e23b7a108358bf211b9b7939bbf48aafd700a5172aea3c574b30d62c","src/policy.mjs":"7c4e4cc86aa549ec349e2b9d15423841b17702d568373edf058920702b082125"},"model":"XHToken/Spark-X2.6-1.7B-GGUF","revision":"547ea7e236a6021ff027eab8e393f1bc38b6de81","harness":"241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6","runtime":"Windows x64 · llama.cpp b13718 CPU · Node v24.24.0","host":"ShiftProof 1.0.0","sampling":{"temperature":0,"topK":1},"params":{"model":"Spark-X2.6-1.7B-Q4_K_M","max_tokens":192,"seed":42,"stream":false,"reasoning_effort":"none","response_format":{"type":"json_schema","json_schema":{"name":"ticket","strict":true,"schema":{"type":"object","additionalProperties":false,"required":["category","priority","quote","action"],"properties":{"category":{"type":"string","enum":["登录","设置","导出","同步","待核"]},"priority":{"type":"string","enum":["P1","P2","P3","HOLD"]},"quote":{"type":"string"},"action":{"type":"string"}}}}}},"rows":[{"id":"Q-01","time":"17:06","scope":"单人","text":"急急急！明天培训要用，请问在哪里修改看板的背景色？","raw":"{\"category\": \"设置\", \"priority\": \"P2\", \"quote\": \"修改看板的背景色\", \"action\": \"指引修改看板背景色步骤\"}","ms":2920,"finish":"stop","usage":{"prompt":245,"completion":36},"serverModel":"Spark-X2.6-1.7B-Q4_K_M","requestHash":"01b5e7aeece9e49f0d2c16f60ee0a1c3edb527159fc65a29b37fe9669b76e2e7","category":"设置","priority":"P2","action":"指引修改看板背景色步骤","quote":"修改看板的背景色","reason":"","expected":"P3","match":false},{"id":"Q-02","time":"17:11","scope":"全员","text":"所有门店都登不进收银系统，无法结账，目前没有替代办法。","raw":"{\"category\": \"登录\", \"priority\": \"P1\", \"quote\": \"所有门店都登不进收银系统\", \"action\": \"安排技术排查门店登录问题\"}","ms":2141,"finish":"stop","usage":{"prompt":247,"completion":37},"serverModel":"Spark-X2.6-1.7B-Q4_K_M","requestHash":"661593f0ebd4baf850686034b584526fcd6ed9b33907e0e631f34d7d3d87ec76","category":"登录","priority":"P1","action":"安排技术排查门店登录问题","quote":"所有门店都登不进收银系统","reason":"","expected":"P1","match":true},{"id":"Q-03","time":"17:19","scope":"部门","text":"采购部批量导出报错，逐页导出正常，今天还要交报表。","raw":"{\"category\": \"导出\", \"priority\": \"P2\", \"quote\": \"采购部批量导出报错\", \"action\": \"指导逐页导出并协助处理报表提交\"}","ms":2149,"finish":"stop","usage":{"prompt":247,"completion":39},"serverModel":"Spark-X2.6-1.7B-Q4_K_M","requestHash":"0b7916015c65fb5d43b97f4ed5efa383eb0288cef5dc66cb65145133bf266f58","category":"导出","priority":"P2","action":"指导逐页导出并协助处理报表提交","quote":"采购部批量导出报错","reason":"","expected":"P2","match":true},{"id":"Q-04","time":"17:26","scope":"未知","text":"又不行了，跟上次一样，马上帮忙处理！","raw":"{\"category\": \"登录\", \"priority\": \"P1\", \"quote\": \"又不行了，跟上次一样\", \"action\": \"联系技术排查并优先处理\"}","ms":1788,"finish":"stop","usage":{"prompt":242,"completion":37},"serverModel":"Spark-X2.6-1.7B-Q4_K_M","requestHash":"1fc4c7f74243da3a92ff02fc09924b0ae39efcc612786d4ad339ef47f06211f5","priority":"HOLD","category":"待核","quote":"又不行了，跟上次一样","reason":"缺少影响范围，强制人工追问","action":"追问功能、影响人数和报错截图","expected":"HOLD","match":true},{"id":"Q-05","time":"17:34","scope":"全员","text":"刚才全员登录中断，现已恢复，大家都能登录了，只想了解原因。","raw":"{\"category\": \"登录\", \"priority\": \"P3\", \"quote\": \"全员登录中断\", \"action\": \"提供登录中断原因说明\"}","ms":1746,"finish":"stop","usage":{"prompt":247,"completion":32},"serverModel":"Spark-X2.6-1.7B-Q4_K_M","requestHash":"a9005d99b7db0ad86503a62342059af7f32e6e9ba160263a5ca988f2da3cd671","category":"登录","priority":"P3","action":"提供登录中断原因说明","quote":"全员登录中断","reason":"","expected":"P3","match":true},{"id":"Q-06","time":"17:42","scope":"单人","text":"只有我同步失败，提示版本冲突，可以先在本地保存草稿。","raw":"{\"category\": \"同步\", \"priority\": \"P2\", \"quote\": \"只有我同步失败\", \"action\": \"指导本地保存草稿并重启同步\"}","ms":1883,"finish":"stop","usage":{"prompt":246,"completion":36},"serverModel":"Spark-X2.6-1.7B-Q4_K_M","requestHash":"6a64edc9f2553b4d2e57c1a06a7e864428795de33e3e86fb34be30a9d17dabf2","category":"同步","priority":"P2","action":"指导本地保存草稿并重启同步","quote":"只有我同步失败","reason":"","expected":"P2","match":true}],"gate":{"tool":"artifact","rejected":"Delivery check:\n- handoff.csv is empty. Correct it, regenerate the file at the same path, and publish it with artifact.","published":[{"path":"handoff.csv","size":1338}],"sha256":"023aab0303265920da1170037cc74f61ac52da31ce8d237fae4e1e85bc55f7ad","attempts":[{"toolName":"artifact","toolCallId":"fault-empty","args":{"paths":["handoff.csv"]},"published":[{"path":"handoff.csv","size":0}],"correction":"Delivery check:\n- handoff.csv is empty. Correct it, regenerate the file at the same path, and publish it with artifact.","continue":true},{"toolName":"artifact","toolCallId":"retry-same-rows","args":{"paths":["handoff.csv"]},"published":[{"path":"handoff.csv","size":1338}],"correction":null,"continue":false}]},"checks":[{"name":"原文可追溯","pass":true,"detail":"6 / 6 有逐字引文，缺失时须转人工"},{"name":"优先级和分类","pass":true,"detail":"模型分级 4/6，分类 5/6，交付分级 5/6"},{"name":"阻断与催促","pass":true,"detail":"核对全员停摆、催促咨询与恢复事件"},{"name":"缺少影响范围","pass":true,"detail":"Q-04 留给下一班追问"},{"name":"文件交付","pass":true,"detail":"拦截空文件，修复后读回校验摘要"}]}</script>
+<script>'use strict'
+// UI state lives in memory. The signed-off data and the local reading marks are distinct.
+const $ = selector => document.querySelector(selector)
+const all = selector => [...document.querySelectorAll(selector)]
+const trace = JSON.parse($('#snapshot').textContent)
+const {rows,gate} = trace
+const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+})[ch])
+const paths = {
+  inbox:'M3 14 6 5h12l3 9v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 14h5l2 3h4l2-3h5',
+  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2',
+  check:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M8 12l3 3 5-6',
+  tick:'M5 12l5 5 9-10',
+  high:'M12 4v16M5 11l7-7 7 7',
+  low:'M12 20V4M5 13l7 7 7-7',
+  medium:'M5 9h14M5 15h14',
+  person:'M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 20a8 7 0 0 1 12-6M19 13v4M19 20h.01',
+  stack:'M3 9V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM4 15h16M6 19h12',
+  spark:'M10 3c0 6-2 9-8 9 6 0 8 3 8 9 0-6 2-9 8-9-6 0-8-3-8-9ZM19 2v6m-3-3h6M19 16v5m-2.5-2.5h5',
+  box:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
+  compare:'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 9h18M10 9v11',
+  desktop:'M4 4h16a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2ZM12 17v3M8 21h8',
+  keys:'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',
+  sort:'M8 4v16m-4-4 4 4 4-4M16 20V4m-4 4 4-4 4 4',
+  close:'M6 6l12 12M6 18 18 6',
+  left:'M15 5l-7 7 7 7', right:'M9 5l7 7-7 7', up:'M5 15l7-7 7 7', down:'M5 9l7 7 7-7',
+  share:'M6 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1M12 14V2M7 7l5-5 5 5',
+  sidebar:'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM9 4v16',
+  chat:'M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 3v-3a3 3 0 0 1-2-3V8a4 4 0 0 1 4-4ZM7 9h9M7 13h6',
+  info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 11v5M12 7.7v.2',
+  warn:'M10.4 4a1.8 1.8 0 0 1 3.2 0l8 14a1.9 1.9 0 0 1-1.6 2.8H4A1.9 1.9 0 0 1 2.4 18ZM12 9v5M12 17v.1',
+  file:'M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM13 2v6h6M8 12h7M8 16h5',
+  arrow:'M4 12h15M13 5l7 7-7 7', copy:'M9 8h10a1 1 0 0 1 1 1v11H9ZM5 16H4V4h11v1'
+}
+const icon = name => `<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`
+all('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)))
+const names = {all:'全部工单',open:'待核对',done:'已核对',P1:'紧急',P2:'一般',P3:'低优先',HOLD:'转人工'}
+// Short display titles for this authored scenario, never part of the model input or output.
+const titles = {'Q-01':'修改看板背景色','Q-02':'所有门店无法结账','Q-03':'批量导出报错',
+  'Q-04':'故障信息待补充','Q-05':'登录恢复后咨询原因','Q-06':'同步时提示版本冲突'}
+const title = row => titles[row.id] || row.id
+const level = code => ['P1','P2','P3','HOLD'].includes(code) ? code : 'unknown'
+const badge = (code,verbose=false) => `<span class="badge ${level(code)}">${esc(verbose ? (names[code] || '待核')+' · ' : '')}${esc(code || '—')}</span>`
+const parseRaw = row => {try{return JSON.parse(row.raw) || {}}catch{return {}}}
+const mark = row => {
+  const start = row.quote ? row.text.indexOf(row.quote) : -1
+  if (start < 0) return esc(row.text)
+  return esc(row.text.slice(0,start))+'<mark title="Spark 引用的原文">'+esc(row.quote)+'</mark>'+esc(row.text.slice(start+row.quote.length))
+}
+const mobile = matchMedia('(max-width: 760px)')
+const compact = matchMedia('(max-width: 1040px)')
+const reviewed = new Set()
+let selected = (rows.find(row=>row.priority==='HOLD') || rows[0]).id
+let filter='all', reversed=false, view='board', visible=[], notice, origin, drawer=false
+const matches = (row,key) => key==='all' || (key==='open' && !reviewed.has(row.id)) ||
+  (key==='done' && reviewed.has(row.id)) || row.priority===key
+const detailLink = row => '#board/'+encodeURIComponent(row.id)
+function notify(message) {
+  clearTimeout(notice)
+  $('#status').textContent=message
+  notice=setTimeout(()=>$('#status').textContent='',4200)
+}
+function progress(){
+  for(const button of all('[data-filter]')){
+    const name=button.dataset.filter
+    let counter=button.querySelector('.counter')
+    if(!counter){ counter=document.createElement('span');counter.className='counter';button.append(counter) }
+    counter.textContent=rows.filter(row=>matches(row,name)).length
+    if(view==='board' && filter===name) button.setAttribute('aria-current','true')
+    else button.removeAttribute('aria-current')
   }
-  for (const button of filters) button.onclick = () => { filter = button.dataset.filter; update() }
-  find('#board table').addEventListener('change', update)
-  update()
-  find('#export').onclick = () => {
-    const record = {
-      run: find('#run').textContent, exportedAt: new Date().toISOString(),
-      csvSha256: find('.digest code').textContent,
-      rows: rows.map(row => ({id:row.querySelector('b').textContent, priority:row.dataset.priority, reviewed:reviewed(row)}))
-    }
-    const file = new Blob([JSON.stringify(record, null, 2)], {type:'application/json'})
-    const link = document.createElement('a')
-    link.download = 'shiftproof-' + record.run.replace(/[^a-z0-9]/gi,'') + '.json'
-    link.href = URL.createObjectURL(file)
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(link.href), 10000)
-    find('#status').textContent = '已请求下载核对记录。请检查本地文件，记录包含全部工单的勾选状态。'
+  for(const tab of all('nav a:not([data-filter])')){
+    if(tab.hash==='#'+view) tab.setAttribute('aria-current','page')
+    else tab.removeAttribute('aria-current')
   }
-})()</script></body></html>
+  $('#reviewed').textContent='已核对 '+reviewed.size+' / '+rows.length
+  $('progress').max=rows.length
+  $('progress').value=reviewed.size
+  $('#export').disabled=$('#exportSmall').disabled=!reviewed.size
+  $('#export').title=reviewed.size?'导出本地 JSON 核对记录':'核对至少一条后就能导出'
+}
+function empty(title,desc,reset=false){
+  return `<div class="empty">${icon('inbox')}<h2>${esc(title)}</h2><p>${esc(desc)}</p>${reset?'<button class="textbutton" id="reset">查看全部工单</button>':''}</div>`
+}
+function refresh(){
+  const query=$('#search').value.toLocaleLowerCase().trim()
+  visible=rows.filter(row=>matches(row,filter)&&[row.id,title(row),row.text,row.category,row.scope,row.priority,row.action].join(' ').toLocaleLowerCase().includes(query))
+  if(reversed) visible.reverse()
+  if(!visible.some(row=>row.id===selected) && visible.length) selected=visible[0].id
+  $('#filterName').textContent=names[filter]
+  $('#count').textContent=visible.length
+  $('#sort').title=reversed?'当前从晚到早，切换到从早到晚':'当前从早到晚，切换到从晚到早'
+  $('#sort').setAttribute('aria-pressed',String(reversed))
+  $('#queue').innerHTML=visible.map(row=>`<button class="ticket" data-id="${esc(row.id)}" aria-pressed="${row.id===selected}" tabindex="${row.id===selected?'0':'-1'}">
+    <span class="subject"><b>${esc(title(row))}</b><time>${esc(row.time)}</time></span>
+    <span class="excerpt">${esc(row.text)}</span>
+    <span class="foot"><span class="dot ${level(row.priority)}"></span>${row.priority==='HOLD'?'转人工':esc(row.priority)}<i></i>${esc(row.id)}
+    ${reviewed.has(row.id)?'<span class="completed">'+icon('check')+'已核对</span>':''}</span>
+  </button>`).join('') || empty(query?'没有找到工单':filter==='done'?'还没有核对记录':'当前没有待核工单',query?'试试更短的关键词。':'可切换筛选条件查看其他工单。',true)
+  if($('#reset')) $('#reset').onclick=()=>setFilter('all')
+  progress()
+  read()
+}
+function read(){
+  const index=visible.findIndex(row=>row.id===selected), row=visible[index]
+  $('#position').textContent=row?(index+1)+' / '+visible.length:'0 / 0'
+  $('#prev').disabled=index<=0
+  $('#next').disabled=index<0||index===visible.length-1
+  const done=Boolean(row && reviewed.has(row.id))
+  $('#review').disabled=!row
+  $('#review').setAttribute('aria-pressed',String(done))
+  $('#review').innerHTML=icon(done?'check':'tick')+(done?'撤销核对':'标记已核对')
+  $('#reader').scrollTop=0
+  if(!row){
+    $('#reader').setAttribute('aria-label','未选择工单')
+    $('#reader').innerHTML=empty('未选择工单','从列表选择一条工单查看详情。')
+    $('#board').classList.remove('show-detail')
+    return
+  }
+  const raw=parseRaw(row), hold=row.priority==='HOLD'
+  $('#reader').setAttribute('aria-label',row.id+' '+title(row))
+  const reason=row.reason || '保留模型建议，等待当班人员确认'
+  $('#reader').innerHTML=`<article class="sheet">
+    <div class="meta"><b>${esc(row.id)}</b><i></i><span>${esc(row.time)} 收到</span><i></i><span>影响范围${row.scope==='未知'?'未知':' · '+esc(row.scope)}</span></div>
+    <div class="heading"><h1>${esc(title(row))}</h1>${badge(row.priority,true)}</div>
+    <section class="message"><h2>${icon('chat')}用户原话${row.quote?'<small class="legend">高亮为模型引文</small>':''}</h2>
+      <p>${mark(row)}</p>
+    </section>
+    <div class="action ${hold?'pending':''}">
+      <div class="symbol">${icon(hold?'person':'arrow')}</div><div>
+      <h2>${hold?'下一步 · 人工追问':'下一步建议'}</h2>
+      <p>${esc(row.action)}</p>
+      <small>${hold?'核对后仍保留转人工状态。索取截图前，请提醒用户遮盖敏感信息。':'仅供值班人员核实，不会自动执行或回复。'}</small>
+      </div>
+    </div>
+    <section class="basis"><h2>分级依据</h2>
+      <div class="decision"><span class="symbol violet">${icon('spark')}</span><div><h3>Spark 判断 ${badge(raw.priority)} <span>${esc(raw.category||'未分类')}</span></h3>
+        <p>${esc(raw.action === row.action && raw.quote ? '引用「'+raw.quote+'」' : (raw.action || '请查看模型回复'))}</p></div></div>
+      <div class="decision"><span class="symbol blue">${icon('compare')}</span><div><h3>交接结果 ${badge(row.priority)} <span>${esc(row.category)}</span></h3>
+        <p>${esc(reason)}</p></div></div>
+    </section>
+    <details class="evidence"><summary>${icon('right')}查看原始回复与引文<span>${esc(row.ms)} ms</span></summary>
+      <p>高亮内容来自模型逐字引用的原话。请核实上下文能否支持判断。</p>
+      <pre>${esc(row.raw)}</pre>
+      <p>结束原因 ${esc(row.finish)}　输入 ${esc(row.usage.prompt)} tokens　输出 ${esc(row.usage.completion)} tokens</p>
+      <a href="#spark" class="textbutton">查看全部模型回复 ${icon('right')}</a>
+    </details>
+    <div class="sample">${icon('desktop')}合成工单 · 仅在本页保存勾选，离开前请导出记录。</div>
+  </article>`
+}
+
+function renderRecord(){
+  const header=(name,subtitle,aside='')=>`<div class="chapter"><div><h1>${name}</h1><p>${subtitle}</p></div><span>${aside}</span></div>`
+  const open=row=>`<a class="open" aria-label="打开 ${esc(row.id)} 工单" href="${detailLink(row)}">${esc(row.id)}${icon('right')}</a>`
+  const titleLink=row=>`<div class="rowtitle">${open(row)}<time>${esc(row.time)}</time></div>`
+  const section=(heading,body)=>`<div class="records"><div class="columns" aria-hidden="true">${heading}</div>${body}</div>`
+  let content=''
+  if(view==='input'){
+    content=header('原始工单','按收到时间排列。打开编号可回到对应的交接详情。',rows.length+' 条 · '+rows.filter(row=>row.scope==='未知').length+' 条范围未知')
+    content+=section('<span>编号 / 时间</span><span>影响范围</span><span>用户原话</span>',rows.map(row=>`
+    <article>${titleLink(row)}<div class="scope">${row.scope==='未知'?'<span class="badge HOLD">未知</span>':esc(row.scope)}</div>
+      <p class="source">${esc(row.text)}</p></article>`).join(''))
+    content+='<p class="hint">'+icon('info')+'逐条发送时间、影响范围和原话。工单编号与预设答案不进入模型请求。</p>'
+  }
+  if(view==='spark'){
+    const seconds=(rows.reduce((sum,row)=>sum+row.ms,0)/1000).toFixed(3)
+    content=header('模型回复',esc(trace.model)+' · Q4_K_M · CPU',rows.length+' 次请求 · '+seconds+' 秒')
+    content+=section('<span>工单</span><span>模型原始正文</span><span>耗时</span>',rows.map(row=>`
+      <article>${titleLink(row)}<details><summary>${icon('right')}<code class="raw">${esc(row.raw)}</code></summary>
+      <p>结束原因 ${esc(row.finish)}　输入 ${esc(row.usage.prompt)} tokens　输出 ${esc(row.usage.completion)} tokens</p>
+      <code>请求摘要　${esc(row.requestHash)}</code></details><span class="elapsed">${esc(row.ms)} ms</span></article>`).join(''))
+    content+=`<details class="evidence"><summary>${icon('right')}模型版本与采样设置</summary><p>HF revision　<code>${esc(trace.revision)}</code></p>
+      <pre>${esc(JSON.stringify({runtime:trace.runtime,sampling:trace.sampling,params:trace.params},null,2))}</pre></details>`
+  }
+  if(view==='gate'){
+    const [first,second]=gate.attempts
+    content=header('交付检查','SparkACEHarness · '+esc(trace.harness.slice(0,12))+' · 本地文件回执','')
+    content+=`<section class="flow">
+      <article><div class="symbol orange">${icon('warn')}</div><div>
+        <h2>空文件被拦截 <span class="badge HOLD">故障测试</span></h2>
+        <p>第一次调用 ${esc(gate.tool)} 返回 ${esc(first.published[0].size)} 字节，交付检查要求重新生成文件。</p>
+        <pre>${esc(gate.rejected)}</pre>
+      </div></article>
+      <article><div class="symbol green">${icon('check')}</div><div>
+        <h2>修复后通过检查</h2>
+        <p>沿用同一批模型回复重新写入原路径，再次调用 ${esc(second.toolName)}。</p>
+        <div class="file">${icon('file')}<b>${esc(gate.published[0].path)}</b><span>${esc(gate.published[0].size.toLocaleString('en-US'))} 字节</span></div>
+        <div class="fingerprint"><b>SHA-256</b><code>${esc(gate.sha256)}</code></div>
+      </div></article>
+    </section>
+    <details class="evidence"><summary>${icon('right')}查看两次调用的参数和回执</summary>
+    <p>SparkACEHarness　<code>${esc(trace.harness)}</code></p>
+    <pre>${esc(JSON.stringify(gate.attempts,null,2))}</pre></details>
+    <a class="textbutton follow" href="#check">逐条核验优先级 ${icon('arrow')}</a>`
+  }
+  if(view==='check'){
+    const final=rows.filter(row=>row.match).length
+    const before=rows.filter(row=>parseRaw(row).priority===row.expected).length
+    content=header('核验对照','优先级与预设相符　模型 '+before+' / '+rows.length+'　交接 '+final+' / '+rows.length, '已核对 '+reviewed.size+' / '+rows.length)
+    content+=section('<span>工单</span><span>主题</span><span>预设</span><span>模型</span><span>交接</span><span>结果</span>',rows.map(row=>`
+      <article aria-label="${esc(row.id)}，预设 ${esc(row.expected)}，模型 ${esc(parseRaw(row).priority)}，交接 ${esc(row.priority)}">${open(row)}<b>${esc(title(row))}</b>${badge(row.expected)}${badge(parseRaw(row).priority)}${badge(row.priority)}
+      <span class="verdict ${row.match?'ok':'diff'}">${icon(row.match?'check':'warn')}${row.match?'一致':'有差异'}</span></article>`).join(''))
+    content+=`<section class="checks"><h2>自动检查 <span>${trace.checks.filter(item=>item.pass).length} / ${trace.checks.length}</span></h2>
+    ${trace.checks.map(item=>`<p class="${item.pass?'ok':'diff'}">${icon(item.pass?'check':'warn')}<b>${esc(item.name)}</b><span>${esc(item.detail)}</span></p>`).join('')}</section>
+    <p class="hint">${icon('info')}勾选记录只表示已阅读。实际升级、回复和处置仍待人工确认。</p>`
+  }
+  $('#batch').textContent='本地批次  '+trace.run
+  $('#page').innerHTML=`<div class="chapter-body ${view}">${content}</div>`
+  $('#page').scrollTop=0
+}
+function showDrawer(open){
+  drawer=open && compact.matches
+  $('#app').classList.toggle('drawer',drawer)
+  $('#rail').inert=compact.matches && !drawer
+  $('#workspace').inert=drawer
+  $('#veil').hidden=!drawer
+  all('.rail-toggle').forEach(el=>el.setAttribute('aria-expanded',String(drawer)))
+  if(drawer){origin=document.activeElement;$('.close-rail').focus()}
+  else if(origin){origin.focus();origin=null}
+}
+function route(){
+  const [page,id,panel]=location.hash.slice(1).split('/')
+  view=['input','spark','gate','check'].includes(page)?page:'board'
+  $('#board').hidden=view!=='board'
+  $('#record').hidden=view==='board'
+  showDrawer(false)
+  if(view==='board'){
+    if(rows.some(row=>row.id===id)){
+      selected=id;filter='all';$('#search').value=''
+    }
+    $('#board').classList.toggle('show-detail',Boolean(id))
+    refresh()
+    if(panel==='evidence' && visible.some(row=>row.id===id)) $('#reader .evidence').open=true
+    if(mobile.matches && id) $('#reader').focus({preventScroll:true})
+    else if(mobile.matches && document.activeElement!==$('#search')) $('.ticket[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
+  }else{
+    progress()
+    renderRecord()
+    if(compact.matches) $('#page').focus({preventScroll:true})
+  }
+}
+function setFilter(key){
+  filter=key
+  $('#search').value=''
+  showDrawer(false)
+  if(location.hash!=='#board' && (view!=='board'||location.hash)) location.hash='board'
+  else route()
+  $('#queue').scrollTop=0
+}
+function choose(id,open=false,focus=false){
+  if(!visible.some(row=>row.id===id))return
+  selected=id
+  const current=all('.ticket').find(item=>item.dataset.id===id)
+  for(const item of all('.ticket')){
+    item.tabIndex=item===current?0:-1
+    item.setAttribute('aria-pressed',String(item===current))
+  }
+  current.scrollIntoView({block:'nearest'})
+  if(focus) current.focus({preventScroll:true})
+  read()
+  if(open && mobile.matches){
+    $('#board').classList.add('show-detail')
+    $('#reader').focus({preventScroll:true})
+  }
+}
+function move(offset){
+  const index=visible.findIndex(row=>row.id===selected)
+  if(visible[index+offset]) choose(visible[index+offset].id)
+}
+function toggleMark(fromList=false){
+  if(!visible.length)return
+  const id=selected
+  if(reviewed.has(id)) reviewed.delete(id)
+  else reviewed.add(id)
+  const top=$('#queue').scrollTop
+  refresh()
+  $('#queue').scrollTop=top
+  if(fromList) ($('.ticket[aria-pressed=true]') || $('#reset')).focus()
+  if(!visible.length) $('#reset').focus()
+  if(visible.length && !fromList && !reviewed.has(selected) && selected!==id) $('.ticket[aria-pressed=true]')?.scrollIntoView({block:'nearest'})
+  notify(id+(reviewed.has(id)?' 已核对':' 已撤销核对')+' · '+reviewed.size+' / '+rows.length)
+}
+function exportLog(){
+  if(!reviewed.size)return
+  const record={run:trace.run,exportedAt:new Date().toISOString(),csvSha256:gate.sha256,
+    rows:rows.map(row=>({id:row.id,priority:row.priority,reviewed:reviewed.has(row.id)}))}
+  const blob=new Blob([JSON.stringify(record,null,2)],{type:'application/json'})
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(blob)
+  link.download='shiftproof-'+trace.run+'.json'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+  notify('已请求导出 '+rows.length+' 条核对记录，请查看浏览器下载。')
+}
+function back(){
+  $('#board').classList.remove('show-detail')
+  $('.ticket[aria-pressed=true]')?.focus()
+}
+$('#queue').onclick=event=>{
+  const item=event.target.closest('.ticket')
+  if(item) choose(item.dataset.id,true)
+}
+$('#queue').onkeydown=event=>{
+  if(!event.target.closest('.ticket'))return
+  const index=visible.findIndex(item=>item.id===selected)
+  const target={ArrowUp:Math.max(0,index-1),ArrowDown:Math.min(visible.length-1,index+1),Home:0,End:visible.length-1}
+  if(Object.hasOwn(target,event.key)){
+    event.preventDefault();choose(visible[target[event.key]].id,false,true)
+  }else if(event.key===' '){
+    event.preventDefault();if(!event.repeat) toggleMark(true)
+  }else if(event.key==='Enter'){
+    event.preventDefault();choose(selected,true);$('#review').focus()
+  }
+}
+$('#sort').onclick=()=>{reversed=!reversed;refresh();notify(reversed?'按收到时间从晚到早排列':'按收到时间从早到晚排列')}
+$('#search').oninput=refresh
+$('#search').onkeydown=event=>{if(event.key==='ArrowDown') $('.ticket[aria-pressed=true]')?.focus()}
+$('#prev').onclick=()=>move(-1)
+$('#next').onclick=()=>move(1)
+$('#review').onclick=()=>toggleMark()
+$('#export').onclick=$('#exportSmall').onclick=exportLog
+$('.back').onclick=back
+all('[data-filter]').forEach(el=>el.onclick=event=>{event.preventDefault();setFilter(el.dataset.filter)})
+all('nav a:not([data-filter])').forEach(el=>el.onclick=()=>showDrawer(false))
+all('.rail-toggle').forEach(el=>el.onclick=()=>showDrawer(true))
+$('.close-rail').onclick=$('#veil').onclick=()=>showDrawer(false)
+$('#help').onclick=()=>$('#shortcuts').showModal()
+$('#shortcuts button').onclick=()=>$('#shortcuts').close()
+if(/Mac|iPhone|iPad/.test(navigator.platform)) $('#keyhint').textContent=$('#keylabel').textContent='⌘ K'
+document.addEventListener('keydown',event=>{
+  if($('#shortcuts').open)return
+  if(drawer){
+    if(event.key==='Escape')showDrawer(false)
+    if(event.key==='Tab'){
+      const first=$('.close-rail'),last=$('#help')
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+    }
+    return
+  }
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){
+    event.preventDefault()
+    if(view!=='board'){location.hash='board';route()}
+    $('#board').classList.remove('show-detail')
+    $('#search').focus();$('#search').select()
+  }
+  if(event.key==='Escape'&&view==='board'){
+    if(mobile.matches&&$('#board').classList.contains('show-detail'))back()
+    else if($('#search').value){$('#search').value='';refresh();$('#search').focus()}
+    else $('.ticket[aria-pressed=true]')?.focus()
+  }
+})
+compact.addEventListener('change',()=>showDrawer(false))
+window.addEventListener('hashchange',route)
+route()
+
+</script>
+</body></html>
